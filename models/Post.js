@@ -22,21 +22,9 @@ const postSchema = new mongoose.Schema({
   imageUrl: {
     type: String,
     default: null
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now
-  },
-  updatedAt: {
-    type: Date,
-    default: Date.now
   }
-});
-
-// Auto-update updatedAt on save
-postSchema.pre('save', function(next) {
-  this.updatedAt = Date.now();
-  next();
+}, {
+  timestamps: true // ✅ This automatically manages createdAt and updatedAt
 });
 
 module.exports = mongoose.model('Post', postSchema);

@@ -1,0 +1,28 @@
+<h1>All Posts</h1>
+
+<% if (posts.length === 0) { %>
+  <p>No posts yet. <a href="/posts/new">Create the first post!</a></p>
+<% } else { %>
+  <% posts.forEach(post => { %>
+    <div class="post">
+      <h3><%= post.title %></h3>
+      <p><%= post.content %></p>
+      <% if (post.imageUrl) { %>
+        <img src="<%= post.imageUrl %>" width="200" style="max-width:100%; margin-top:10px;">
+      <% } %>
+      <div class="post-meta">
+        Posted by <strong><%= post.author %></strong> on <%= new Date(post.createdAt).toLocaleDateString() %>
+      </div>
+    </div>
+  <% }) %>
+
+  <div class="pagination">
+    <% if (pagination.hasPrevPage) { %>
+      <a href="/posts?page=<%= pagination.prevPage %>">Previous</a>
+    <% } %>
+    <span>Page <%= pagination.currentPage %> of <%= pagination.totalPages %></span>
+    <% if (pagination.hasNextPage) { %>
+      <a href="/posts?page=<%= pagination.nextPage %>">Next</a>
+    <% } %>
+  </div>
+<% } %>

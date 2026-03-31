@@ -1,0 +1,25 @@
+<h1>Create New Post</h1>
+
+<% if (error) { %>
+  <div class="error"><%= error %></div>
+<% } %>
+
+<form method="POST" action="/posts" enctype="multipart/form-data">
+  <div>
+    <label>Title:</label><br>
+    <input type="text" name="title" required style="width:100%; padding:8px;">
+  </div>
+  <div style="margin-top:10px;">
+    <label>Content:</label><br>
+    <textarea name="content" rows="5" required style="width:100%; padding:8px;"></textarea>
+  </div>
+  <div style="margin-top:10px;">
+    <label>Image (optional):</label><br>
+    <input type="file" name="image" accept="image/*">
+  </div>
+  <div style="margin-top:10px;">
+    <label>Author (username):</label><br>
+    <input type="text" name="author" required style="width:100%; padding:8px;">
+  </div>
+  <button type="submit" style="margin-top:15px; padding:10px 20px;">Create Post</button>
+</form>
