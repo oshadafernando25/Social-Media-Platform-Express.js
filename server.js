@@ -1,27 +1,32 @@
 // server.js
+require("dotenv").config();
 const express = require('express');
+const mongoose = require('mongoose');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// Middleware to parse JSON request bodies
+// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Serve static files from 'public' directory (for uploaded images)
 app.use(express.static('public'));
 
-// Set EJS as the template engine
+// Template engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Basic route to test the server
+// MongoDB connection
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('✅ Connected to MongoDB'))
+  .catch(err => console.error('❌ MongoDB connection error:', err));
+
+// Basic test route
 app.get('/', (req, res) => {
-    res.send('Social Media API is running! 🚀');
+  res.send('Social Media API with MongoDB is running! 🚀');
 });
 
-// Start the server
+// Start server
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
